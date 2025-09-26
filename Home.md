@@ -1,78 +1,136 @@
-# Welcome to the rudder2snipe Wiki! 
+# rudder2snipe Wiki
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.7+](https://img.shields.io/badge/python-3.7+-blue.svg)](https://www.python.org/downloads/)
+[![GitHub stars](https://img.shields.io/github/stars/norbertoaquino/rudder2snipe.svg)](https://github.com/norbertoaquino/rudder2snipe/stargazers)
 
-**rudder2snipe** is a Python tool that synchronizes asset inventory between [Rudder.io](https://rudder.io) and [Snipe-IT](https://snipeitapp.com).
+**rudder2snipe** is a Python tool that synchronizes asset inventory between [Rudder.io](https://rudder.io) configuration management platform and [Snipe-IT](https://snipeitapp.com) asset management system.
 
-## 🚀 Quick Start
+## 📖 Overview
 
-```bash
-# Clone the repository
-git clone https://github.com/norbertoaquino/rudder2snipe.git
-cd rudder2snipe
+This tool eliminates manual data entry by automatically creating, updating, and managing hardware assets in Snipe-IT based on node information from Rudder. It provides bidirectional synchronization with flexible field mapping and user management capabilities.
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure
-cp settings-rudder.conf.example settings.conf
-# Edit settings.conf with your API credentials
-
-# Test connection
-python3 rudder2snipe --connection_test
-
-# Run sync
-python3 rudder2snipe --verbose
-```
-
-## 📚 Documentation
-
-### 📖 [Complete Documentation](Complete-Documentation)
-**Comprehensive guide covering all aspects of rudder2snipe**
-- Installation and configuration
-- API mapping and field customization
-- User management and asset assignment
-- Troubleshooting and best practices
-- Production deployment examples
-
-### 🤝 [Contributing Guide](https://github.com/norbertoaquino/rudder2snipe/blob/main/CONTRIBUTING.md)
-Guidelines for contributing to the project
-
-### 💡 [Usage Examples](https://github.com/norbertoaquino/rudder2snipe/blob/main/example-usage.md)
-Basic usage examples and common commands
-
-## ⚡ Key Features
-
+### Key Benefits
 - **🔄 Automated Sync**: Eliminates manual data entry between systems
 - **📊 Asset Discovery**: Automatically finds Rudder nodes and creates Snipe-IT assets
 - **🎯 Flexible Mapping**: Customizable field mapping between systems
 - **👥 User Management**: Automatic asset assignment to users
 - **🛡️ Asset Tag Sync**: Bidirectional synchronization with Snipe-IT as authority
 - **⏱️ Smart Updates**: Only updates when source data is newer
-- **🧪 Dry Run Mode**: Test configuration without making changes
-- **🔍 Connection Testing**: Verify API connectivity before operations
 
-## 🚦 Getting Started
+## 🚀 Quick Start
 
-1. **Prerequisites**: Python 3.7+, Rudder API token, Snipe-IT API key
-2. **Install**: Clone repository and install dependencies
-3. **Configure**: Set up API credentials and field mapping
-4. **Test**: Run connection test and dry run
-5. **Deploy**: Schedule regular synchronization
+```bash
+# Clone and setup
+git clone https://github.com/norbertoaquino/rudder2snipe.git
+cd rudder2snipe
+pip install -r requirements.txt
 
-## 🆘 Need Help?
+# Configure
+cp settings-rudder.conf.example settings.conf
+# Edit settings.conf with your API credentials
 
-- **📖 Full Documentation**: See [Complete Documentation](Complete-Documentation)
-- **🐛 Issues**: [Report bugs or request features](https://github.com/norbertoaquino/rudder2snipe/issues)
-- **💬 Discussions**: [Community discussions](https://github.com/norbertoaquino/rudder2snipe/discussions)
+# Test and run
+python3 rudder2snipe --connection_test
+python3 rudder2snipe --dryrun --verbose
+python3 rudder2snipe --verbose
+```
+
+## 📚 Documentation Pages
+
+### 🔧 [Installation](Installation)
+Complete installation guide for different platforms including:
+- System requirements and dependencies
+- Virtual environment setup
+- Production deployment recommendations
+
+### ⚙️ [Configuration](Configuration)
+Detailed configuration guide covering:
+- API credentials and endpoints
+- Field mapping between Rudder and Snipe-IT
+- Custom fields and advanced settings
+
+### 🚀 [Usage](Usage)
+Comprehensive usage guide including:
+- Command line options and parameters
+- Operation modes (dry run, force update, etc.)
+- User management and asset assignment
+
+### 💡 [Examples](Examples)
+Practical examples for different scenarios:
+- Small office setup (50 computers)
+- Enterprise deployment (1000+ assets)
+- Managed Service Provider configurations
+- Development environments
+
+### 🐛 [Troubleshooting](Troubleshooting)
+Common issues and solutions:
+- Authentication problems
+- Connection issues
+- Data mapping errors
+- Performance optimization
+
+### ❓ [FAQ](FAQ)
+Frequently asked questions covering:
+- General usage questions
+- Technical implementation details
+- Best practices and recommendations
+
+## 🛠️ Features
+
+### Core Functionality
+- ✅ Asset discovery and creation
+- ✅ Model management and categorization
+- ✅ Flexible field mapping
+- ✅ User assignment automation
+- ✅ Asset tag synchronization
+- ✅ Timestamp-based updates
+
+### Advanced Features
+- ✅ Rate limiting for API calls
+- ✅ SSL configuration options
+- ✅ Force update capabilities
+- ✅ Auto-incrementing asset tags
+- ✅ Comprehensive logging
+- ✅ Error handling and recovery
+
+## 🚦 System Requirements
+
+- **Python**: 3.7 or higher
+- **Network**: HTTPS access to Rudder and Snipe-IT APIs
+- **Credentials**: 
+  - Rudder API token (read permissions)
+  - Snipe-IT API key (create/edit permissions)
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](https://github.com/norbertoaquino/rudder2snipe/blob/main/CONTRIBUTING.md) for:
+- Development workflow
+- Coding standards
+- Testing requirements
+- Pull request process
+
+## 📞 Support & Community
+
+- **🐛 Issues**: [Report bugs](https://github.com/norbertoaquino/rudder2snipe/issues)
+- **💡 Features**: [Request features](https://github.com/norbertoaquino/rudder2snipe/issues/new?template=feature_request.md)
+- **💬 Discussions**: [Community forum](https://github.com/norbertoaquino/rudder2snipe/discussions)
+- **📖 Documentation**: [Complete guide](Complete-Documentation)
 
 ## 📊 Project Status
 
-- **Stable**: Ready for production use
-- **Maintained**: Active development and support
-- **Open Source**: MIT License, contributions welcome
+| Aspect | Status |
+|--------|--------|
+| **Stability** | ✅ Production Ready |
+| **Maintenance** | ✅ Actively Maintained |
+| **License** | ✅ MIT (Open Source) |
+| **Documentation** | ✅ Comprehensive |
+| **Testing** | ✅ CI/CD Pipeline |
+
+## 🏆 Credits
+
+Based on the excellent [jamf2snipe](https://github.com/grokability/jamf2snipe) project by Brian Monroe and contributors, adapted for Rudder.io integration.
 
 ---
 
-*Based on the excellent [jamf2snipe](https://github.com/grokability/jamf2snipe) project, adapted for Rudder.io*
+*Last updated: December 2024*
